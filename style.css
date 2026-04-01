@@ -1,0 +1,513 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Satisfy&display=swap');
+
+:root {
+  /* Couleurs principales */
+  --color-primary: #1F2A44; /* Bleu marine profond */
+  --color-secondary: #90B384; /* Vert sage (un peu plus riche) */
+  --color-background: #F8F9FA; /* Un blanc "cassé" très clair, comme votre haut */
+  --color-text: #2C3E50; /* Bleu marine très foncé pour le texte */
+   --black:#000;
+   --white:#fff;
+  /* Couleurs d'accent */
+  --color-accent: #B8D8AE; /* Un vert sage doux pour les éléments d'accent */
+  --color-accent-hover: #A3C998; /* Un peu plus foncé */
+
+  /* Tons neutres */
+  --color-neutral-light: #E5E7EB; /* Gris clair pour les bordures */
+  --color-gold: #D4AF37; /* Une touche d'or pour rappeler votre collier (optionnel) */
+}
+
+*{
+    font-family: 'Rubik', sans-serif;
+    margin: 0; padding: 0;
+    box-sizing: border-box;
+    outline: none; border: none;
+    text-decoration: none;
+    text-transform: capitalize;
+    color: var(--color-text);
+}
+
+
+/* Amélioration du contraste de sélection */
+*::selection {
+    background-color: var(--color-primary); /* Fond foncé */
+    color: var(--white); /* Texte blanc pour que ce soit lisible */
+}
+
+/* Scrollbar plus discrète et moderne */
+*::-webkit-scrollbar {
+    width: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+    background-color: var(--color-secondary);
+    border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-accent-hover);
+}
+
+
+html{
+    font-size: 62.5%;
+    overflow-x: hidden ;
+    scroll-behavior: smooth;
+}
+
+body{
+    overflow-x: hidden;
+    transition: .2s linear !important;
+}
+
+section {
+    padding: 3em 2rem;
+    margin: 0 auto;
+    max-width: 1200px;
+    text-align: center;
+}
+.heading{
+    margin-bottom: 3rem;
+    text-align: center;
+
+}
+.heading span{
+    text-transform: uppercase;
+    font-size: 6.5rem;
+    border-bottom: .4rem solid var(--color-primary);
+}
+
+.message {
+    position: sticky;
+    top: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: var(--color-accent-hover);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem;
+    font-size: 2rem;
+}
+
+.message i{
+    cursor: pointer;
+}
+
+
+
+.btn{
+    display: inline-block;
+    margin-top: 1rem;
+    cursor: pointer;
+    padding: 1rem 3rem;
+    background-color: var(--color-background);
+    color: var(--color-primary);
+    font-size: 2rem;
+    border: .4rem solid var(--color-primary);
+}
+.btn:hover{
+    background-color: var(--color-primary);
+    color: var(--color-background);
+}
+
+.header{
+position: fixed;
+top: 0; left: -35rem;
+height: 100vh;
+background-color: var(--color-background);
+border-right: var(--color-primary) ;
+width: 35rem;
+padding: 3rem 2rem;
+text-align: center;
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-flow: column;
+transition: .2s linear !important;
+text-align: center;
+
+}
+
+.header .logo {
+    text-transform: uppercase;
+    border-bottom: .4rem solid var(--color-text);
+    font-weight: bolder;
+    font-size: 4.5rem;
+}
+
+.header .navbar{
+    width: 100%;
+}
+
+.header .navbar a{
+      display: block;
+      font-size: 2.5rem;
+      padding: 1.5rem;
+      margin: 0.5rem;
+}
+
+.header .navbar a.active,
+.header .navbar a:hover{
+    background-color: var(--color-accent-hover);
+}
+
+.header .follow a{
+    font-size: 3rem;
+    margin: 0 1rem;
+    cursor: pointer;
+    transition: .6s linear !important;
+
+
+}
+
+.header .follow a:hover{
+    transform: rotate(360deg);
+}
+
+/* Force le fond à ne pas changer lors du clic */
+.header.active {
+    left: 0;
+    background-color: var(--color-background) !important; 
+    /* L'important ici garantit que rien d'autre ne change la couleur */
+}
+
+/* Si tu veux que seul le bouton change de couleur et pas tout le bandeau */
+#menu-btn.fa-times {
+    color: var(--color-text); /* Le vert sage */
+    background-color: transparent; /* Assure-toi que le bouton n'a pas son propre fond */
+}
+
+#menu-btn{
+    position: absolute;
+    top: 0; right: -5.5rem;
+    height: 4.5rem;
+    line-height: 4.5rem;
+    width: 5rem;
+    font-size: 3rem;
+    cursor: pointer;
+
+
+}
+
+
+.header .active{
+    left: 0;
+}
+
+.home{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    min-height: 100vh;
+}
+
+.home .image{
+    flex: 1 1 40rem;
+}
+.home .image img{
+    height: 65rem;
+    padding: 2rem;
+    border:1rem solid var(--color-primary);
+
+}
+
+.home .content{
+    flex: 1 1 40rem;
+}
+
+.home .content h1{
+    text-transform: uppercase;
+    font-size: 3rem;
+    margin-bottom: 3rem;
+}
+
+.home .content span{
+    display: inline-block;
+    padding: 1rem;
+    background-color: var(--color-accent);
+    font-size: 2.5rem;
+    margin: 1rem 0;
+}
+
+.home .content p{
+    font-size: 1.7rem;
+    line-height: 2;
+    padding: 1rem 0;
+}
+
+
+.about .biography {
+    margin: 2rem auto;
+    max-width: 70rem;
+    line-height: 1.5;
+    font-size: 1.7rem;
+}
+
+.about .biography .bio {
+    margin-top: 1rem 0;
+}
+
+.about .biography .bio h4{
+    padding: 1rem 1rem;
+    display: inline-block;
+    margin: 0.5rem;
+    background-color: var(--color-neutral-light);
+    border: .3rem solid var(--color-text);
+    word-break: break-all;
+    font-size: 1.5rem;
+    font-weight: normal;
+    text-transform: none;
+
+}
+
+.about .skills {
+    margin: 3rem 0;
+}
+.about .skills .progress{
+    margin-top: 1rem;
+}
+
+.about .skills .progress .bar{
+    margin: 1rem auto;
+    max-width: 70rem;
+    border: 1rem solid var(--color-primary);
+    padding: 1rem;
+}
+.about .skills .progress .bar h3{
+    background-color: var(--color-accent-hover);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1rem;
+    padding: 1rem;
+}
+
+.about .skills .progress .bar span{
+    font-weight: normal;
+}
+
+.about .skills .progress .bar:nth-child(1) h3{
+    width: 95%;
+
+}
+
+.about .skills .progress .bar:nth-child(2) h3{
+    width: 70%;
+}
+
+.about .skills .progress .bar:nth-child(3) h3{
+    width: 30%;
+}
+
+.about .skills .progress .bar:nth-child(4) h3{
+    width: 45%;
+}
+
+/* Container des petits tableaux */
+.course-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+    padding: 0 3rem;
+}
+
+/* Style du petit tableau */
+.course-item {
+    background: var(--white);
+    border: .2rem solid var(--color-primary);
+    border-radius: .8rem;
+    overflow: hidden; /* Pour que l'en-tête ne dépasse pas des coins arrondis */
+    transition: .3s ease;
+} 
+
+.course-item:hover {
+    transform: translateY(-.5rem);
+    box-shadow: 0 1rem 2rem rgba(0,0,0,.1);
+}
+
+/* En-tête du tableau */
+.course-item h4 {
+    background: var(--color-accent-hover);
+    color: var(--white);
+    padding: 1.2rem;
+    font-size: 1.8rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-transform: uppercase;
+}
+
+.course-item h4 i {
+    color: var(--color-primary); /* Le vert pour l'icône */
+}
+
+/* Corps du tableau */
+.course-item p {
+    padding: 2rem;
+    text-align: left;
+    font-size: 1.5rem;
+    color: var(--color-text);
+    line-height: 1.6;
+    text-transform: none; /* Plus lisible */
+}
+
+/* Ajustement de la carte principale */
+.box {
+    border: .2rem solid var(--color-secondary);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-radius: .8rem;
+}
+
+.contact form{
+    max-width: 70rem;
+    margin: 0 auto;
+}
+.contact form .box{
+    width: 100%;
+    padding: 1.4rem;
+    font-size: 2rem;
+    text-transform: none;
+    border: 0.2rem solid var(--color-primary);
+    margin: 1rem 0;
+}
+
+.contact form textarea{
+    height: 20rem;
+    resize: none;
+}
+
+.contact form .flex{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+
+}
+
+.contact form .flex .box{
+    width: 49%;
+}
+
+.contact .box-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(30rem,1fr));
+    gap: 1.5rem;
+    align-items: flex-start;
+    margin-top: 2rem;
+}
+
+.contact .box-container .box{
+    flex: 1 1 30rem;
+    padding: 2rem;
+    border: .2rem solid var(--color-primary);
+    border-radius: .8rem;
+    background-color: var(--color-background);
+}
+.contact .box-container .box i{
+    font-size: 3rem;
+    height: 5rem;
+    width: 5rem;
+    line-height: 5rem;
+    color: var(--color-primary);
+     
+}
+
+.contact .box-container .box h3{
+    margin: 1rem 0;
+    font-size: 2rem;
+}
+
+.contact .box-container .box p{
+    font-size: 1.7rem;
+    text-transform: none;
+}
+
+.credit{
+    text-align: center;
+    background-color: var(--color-primary);
+    padding: 3rem;
+    font-size: 2rem;
+    color: var(--white);
+}
+
+.credit span {
+    color: var(--color-accent);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* media queries */
+
+@media (max-width:991px){
+    html{
+        font-size: 55%;
+    }
+    body .active{
+        padding-left: 0;
+
+    }
+}
+
+@media (max-width:450px){
+    html{
+        font-size: 50%;
+    }
+    .header {
+        padding-top: 7rem;
+    }
+    #menu-btn.fa-times{
+        right: 0;
+    }
+    .home .image img{
+        height: auto;
+        width: 100%;
+    }
+    .heading span{
+       font-size: 4rem;
+    }
+    .about .biography .bio h4{
+        font-size: 1.5rem;
+}
+.contact form .flex .box{
+    width: 100%;
+}
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
